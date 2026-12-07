@@ -1,4 +1,7 @@
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <array>
 #include <raylib.h>
 
 class Sprite
@@ -9,6 +12,14 @@ class Sprite
   Vector2 position;
   Vector2 direction;
   Color   color;
+
+  void toggleColor()
+  {
+    std::array colors { RED, GREEN, BLUE, PINK, WHITE };
+    std::srand(std::time(0));
+    int randomColorIndex { std::rand() % colors.size() };
+    color = colors[randomColorIndex];
+  }
 
 public:
   Sprite( const float    width
@@ -42,6 +53,7 @@ public:
     {
       position.x = xPrev;
       direction.x *= -1;
+      toggleColor();
     }
 
     if ( position.y >= (windowDimensions.y - height)
@@ -49,7 +61,9 @@ public:
     {
       position.y = yPrev;
       direction.y *= -1;
+      toggleColor();
     }
+    
   }
 };
 
