@@ -8,16 +8,18 @@ class Sprite
 {
   float   width;
   float   height;
-  float   speed;
   Vector2 position;
+  float   speed;
   Vector2 direction;
   Color   color;
 
   void toggleColor()
   {
     std::array colors { RED, GREEN, BLUE, PINK, WHITE };
+
     std::srand(std::time(0));
-    int randomColorIndex { std::rand() % colors.size() };
+    int randomColorIndex { std::rand() % (int)colors.size() };
+
     color = colors[randomColorIndex];
   }
 
