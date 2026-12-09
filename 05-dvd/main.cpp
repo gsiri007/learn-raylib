@@ -38,8 +38,8 @@ public:
     , color{color}
   {}
 
-  const float  getPosX()  const  { return position.x; }
-  const float  getPosY()  const  { return position.y; }
+  float  getPosX()  const  { return position.x; }
+  float  getPosY()  const  { return position.y; }
   const Color& getColor() const  { return color; }
 
   void update(const float deltaTime, const Vector2& windowDimensions)
