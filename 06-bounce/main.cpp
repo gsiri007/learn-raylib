@@ -41,6 +41,7 @@ public:
     {
       position.y = prevPosition.y; 
       direction.y *= -1;
+      speed.y *= 0.8;
     }
   }
 
