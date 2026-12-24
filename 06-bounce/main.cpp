@@ -37,7 +37,7 @@ public:
     speed.y    += g * direction.y * dt;
     position.y += speed.y * direction.y * dt;
 
-    if (position.y >= (windowDimensions.y / 2 - radius))
+    if (position.y >= (500 - radius))
     {
       position.y = prevPosition.y; 
       direction.y *= -1;
@@ -53,6 +53,8 @@ public:
     }
 
     DrawCircleV(position, radius, color);
+
+    DrawRectangleV({position.x - 500, 500}, {1000, 10}, WHITE);
 
     std::string positionStr = std::format( "x: {}\tv_x: {}\ny: {}\tv_y: {}"
                                          , (int) position.x
@@ -85,7 +87,7 @@ int main()
   Ball ball { 25, { 100, 200 }, { 50, 0 }, WHITE };
 
   Camera2D camera {};
-  camera.offset = { 600, 400 };
+  camera.offset = { 500, 400 };
   camera.zoom   = 1;
   camera.target = {}; 
 
