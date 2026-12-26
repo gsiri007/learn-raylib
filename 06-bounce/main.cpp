@@ -24,7 +24,7 @@ public:
    , color    { color }
   {}
 
-  void update(const float dt, const Vector2& windowDimensions)
+  void update(const float dt)
   {
     const Vector2 prevPosition { position };
     path.push_back(prevPosition);
@@ -95,7 +95,7 @@ int main()
   {
     float dt = GetFrameTime();
     
-    ball.update(dt, windowDimensions);
+    ball.update(dt);
     camera.target = ball.getPosition();
 
     BeginDrawing();
