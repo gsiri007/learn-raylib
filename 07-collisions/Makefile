@@ -2,7 +2,7 @@ CXX      := g++
 CXXFLAGS := -std=c++20 -Wall -Wextra -Wpedantic 
 LDFLAGS  := -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 TARGET   := main
-SRC      := main.cpp
+SRC      := main.cpp Player.cpp Enemy.cpp
 
 .PHONY: all clean
 
