@@ -1,6 +1,7 @@
 #include <string>
+#include <array>
 #include <raylib.h>
-// #include "Bird.h"
+#include "Bird.h"
 #include "Barrier.h"
 
 int main()
@@ -20,7 +21,15 @@ int main()
   GAME_STATE state { GAME_STATE::running };
 
   Bird bird {};
-  Barrier barrier { window_height, 600, 75 };
+  
+  std::array<Barrier, 4> barriers 
+  {
+    Barrier 
+    { window_height, 600, 75 },
+    { window_height, 200, 90 },
+    { window_height, 400, 100 },
+    { window_height, 800, 80 },
+  };
 
   while(!WindowShouldClose())
   {
@@ -37,7 +46,7 @@ int main()
       bird.toggle_freeze();
     }
   
-    if (barrier.get_collision(bird))
+    if (barriers[1].get_collision(bird))
     {
       state = GAME_STATE::stop;
     }
@@ -51,13 +60,13 @@ int main()
         bird.fly();
       }
       bird.fall(dt, window_height);
-      barrier.update(dt);
+      barriers[1].update(dt);
     }
 
     if (IsKeyPressed(KEY_SPACE) && state == GAME_STATE::stop)
     {
       bird.reset();
-      barrier.reset();
+      barriers[1].reset();
       state = GAME_STATE::running;
     }
 
@@ -66,7 +75,7 @@ int main()
 
     ClearBackground(WHITE);
 
-    barrier.draw();
+    barriers[1].draw();
     bird.draw();
 
     if (state == GAME_STATE::paused)

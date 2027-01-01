@@ -16,12 +16,17 @@ void Barrier::update(const float dt)
 {
   top_rec.x    -= speed * dt;
   bottom_rec.x -= speed * dt;
+  
+  if (top_rec.x < -40)
+  {
+    reset();
+  }
 }
 
 void Barrier::reset()
 {
-  top_rec.x = 900;
-  bottom_rec.x = 900;
+  top_rec.x = 1000;
+  bottom_rec.x = 1000;
 }
 
 void Barrier::draw() const
