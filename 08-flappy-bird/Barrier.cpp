@@ -3,13 +3,14 @@
 Barrier::Barrier( float window_height
                 , float top_barrier_height
                 , float gap)
- : top_rec    { 900, 0, 40, top_barrier_height }
- , bottom_rec { 900
-              , top_barrier_height + gap
-              , 40
-              , window_height - top_barrier_height - gap }
- , speed      { 50 }
- , color      { DARKGREEN }
+ : top_rec           { 1000, 0, 40, top_barrier_height }
+ , bottom_rec        { 1000
+                     , top_barrier_height + gap
+                     , 40
+                     , window_height - top_barrier_height - gap }
+ , speed             { 50 }
+ , color             { DARKGREEN }
+ , can_spawn_another { true }
 {}
 
 void Barrier::update(const float dt)
@@ -47,3 +48,23 @@ bool Barrier::get_collision(const Bird& bird) const
 
   return false;
 }
+
+bool Barrier::is_halfway(const int window_width)
+{
+    if (top_rec.x <= window_width / 2 && can_spawn_another)
+    {
+      can_spawn_another = false;
+      return true;
+    }
+
+    return false;
+}
+
+bool Barrier::is_out_of_bounds()
+{
+  if(top_rec.x < -20)
+    return true;
+
+  return false;
+}
+

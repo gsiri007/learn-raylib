@@ -1,5 +1,5 @@
 CXX      := g++
-CXXFLAGS := -std=c++23 -Wall -Wextra -Wpedantic 
+CXXFLAGS := -std=c++23 -Wall -Wextra -Wpedantic -g
 LDFLAGS  := -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 TARGET   := main
 SRC      := main.cpp Bird.cpp Barrier.cpp
